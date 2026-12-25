@@ -15,13 +15,16 @@
 # print(rows)
 # print("Executed")
 
+import os 
+from dotenv import load_dotenv
 
+load_dotenv()
 
 import psycopg2 
 connection=psycopg2.connect(
     user = "avnadmin",
     host = "postgresql-sample-jerripothulabhandavya-2370.c.aivencloud.com",
-    password = "AVNS_2yFyznTJbXVpYyp3UDR",
+    password = os.getenv("AIVEN_PASSWORD"),
     port = 10429,
     database = "defaultdb"
 )
